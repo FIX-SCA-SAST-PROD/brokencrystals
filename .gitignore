@@ -1,0 +1,39 @@
+# compiled output
+/dist
+/client/build
+/node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Cache
+.eslintcache
+
+# OS
+.DS_Store
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+
+# DB volumes
+.data
+veracode_patchagent_QA
+/Users/pavithraravilla/Documents/SASTPATCHAGENTBENCHMARK/autofix-benchmark/test_cases/brokencrystals/veracode_patchagent_QA
