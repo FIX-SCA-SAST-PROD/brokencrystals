@@ -29,7 +29,7 @@
     "@fastify/session": "^10.9.0",
     "@fastify/static": "^7.0.4",
     "@fastify/swagger": "^8.15.0",
-    "@grpc/grpc-js": "^1.14.1",
+    "@grpc/grpc-js": "^1.14.3",
     "@grpc/proto-loader": "^0.8.0",
     "@mercuriusjs/gateway": "^3.0.1",
     "@mikro-orm/core": "^6.3.13",
