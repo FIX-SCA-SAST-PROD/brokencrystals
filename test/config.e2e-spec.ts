@@ -5,7 +5,6 @@ describe('/api', () => {
   jest.setTimeout(timeout);
 
   let runner: SecRunner;
-
   beforeEach(async () => {
     runner = new SecRunner({ hostname: process.env.BRIGHT_CLUSTER });
     await runner.init();
