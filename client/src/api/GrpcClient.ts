@@ -60,9 +60,31 @@ export async function getTestimonialsCountGrpc(
   return client.testimonials.testimonialsCount({ query });
 }
 
+// Hardcoded allowlist of permitted file paths
+const ALLOWED_FILE_PATHS = [
+  'config/products/crystals/amethyst.jpg',
+  'config/products/crystals/citrine.jpg',
+  'config/products/crystals/rose-quartz.jpg',
+  'config/products/healing/healing-bracelet.jpg',
+  'config/products/jewellery/necklace.jpg',
+  'config/feedback/feedback.txt'
+];
+
 export async function readFileGrpc(path: string): Promise<ReadFileResponse> {
+  // Validate path against allowlist
+  const safeIndex = ALLOWED_FILE_PATHS.indexOf(path);
+  if (safeIndex === -1) {
+    throw new Error('Operation not permitted: file path not in allowlist');
+  }
+
+  // Retrieve the safe, hardcoded value from the allowlist
+  const safePath = ALLOWED_FILE_PATHS.at(safeIndex);
+  if (!safePath) {
+    throw new Error('Operation not permitted: invalid file path');
+  }
+
   const client = GrpcClient.getInstance();
-  return client.file.readFile({ path });
+  return client.file.readFile({ path: safePath });
 }
 
 export async function getSpawnDataGrpc(
