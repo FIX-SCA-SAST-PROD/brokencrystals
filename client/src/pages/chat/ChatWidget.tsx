@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { queryChat } from '../../api/httpClient';
 import type { ChatMessage } from '../../interfaces/ChatMessage';
 
-const UnsafeComponent: FC<{ html: string }> = ({ html }) => {
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
-};
+
 
 export const ChatWidget: FC = () => {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
@@ -80,7 +78,7 @@ export const ChatWidget: FC = () => {
             {msg.role === 'user' ? (
               msg.content
             ) : msg.content ? (
-              <UnsafeComponent html={msg.content} />
+              msg.content
             ) : (
               'Chat API Error'
             )}
